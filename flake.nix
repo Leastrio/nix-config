@@ -60,6 +60,11 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = {
     self,
@@ -68,6 +73,7 @@
     nix-darwin,
     lanzaboote,
     nix-flatpak,
+    bootvine,
     ...
   } @ inputs: let
     forAllSystems = nixpkgs.lib.genAttrs ["x86_64-linux" "aarch64-darwin"];
@@ -103,6 +109,7 @@
           }
           lanzaboote.nixosModules.lanzaboote
           nix-flatpak.nixosModules.nix-flatpak
+          bootvine.nixosModules.default
         ];
       };
 
@@ -110,6 +117,17 @@
         system = "x86_64-linux";
         modules = [
           ./hosts/server
+          home-manager.nixosModules.home-manager
+          hmCommon
+          {
+            home-manager.users.jacob = {
+              imports = [
+                ./home/jacob/programs/fish.nix
+                ./home/jacob/programs/starship.nix
+              ];
+              home.stateVersion = "24.11";
+            };
+          }
         ];
       };
 

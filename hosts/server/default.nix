@@ -19,6 +19,13 @@
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nix.settings.trusted-users = ["jacob"];
 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  nix.settings.auto-optimise-store = true;
+
   virtualisation.docker = {
     enable = true;
     daemon.settings = {
@@ -34,6 +41,7 @@
   users.users.jacob = {
     isNormalUser = true;
     extraGroups = ["wheel" "docker"];
+    shell = pkgs.fish;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICLvImvMZ1ovetjiDto2nWpY5zz4S1haGf5WFrqtg1l+ jacob@nixos"
     ];
@@ -45,7 +53,10 @@
   environment.systemPackages = with pkgs; [
     vim
     git
+    ghostty.terminfo
   ];
+
+  programs.fish.enable = true;
 
   fileSystems."/mnt/nas" = {
     device = "192.168.5.162:/volume1/Jacob/AGP-BACKUP";

@@ -100,6 +100,12 @@
 
   services.upower.enable = true;
 
+  services.udev.extraRules = ''
+    KERNEL=="hidraw*", ATTRS{idVendor}=="fc32", ATTRS{idProduct}=="0287", TAG+="uaccess"
+  '';
+
+  services.bootvine.enable = true;
+
   services.displayManager.ly = {
     enable = true;
     settings = {
