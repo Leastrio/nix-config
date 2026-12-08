@@ -53,7 +53,7 @@
     initialPassword = "meow";
     isNormalUser = true;
     home = "/home/jacob";
-    extraGroups = ["wheel" "networkmanager" "wireshark" "docker" "dialout"];
+    extraGroups = ["wheel" "networkmanager" "wireshark" "docker" "dialout" "video" "render"];
     shell = pkgs.fish;
   };
 
