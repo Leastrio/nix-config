@@ -12,15 +12,52 @@
 
   boot = {
     loader.systemd-boot = {
-      enable = lib.mkForce false;
-      configurationLimit = 5;
-    };
-    lanzaboote = {
       enable = true;
-      pkiBundle = "/etc/secureboot";
+      configurationLimit = 3;
+      extraInstallCommands = ''
+        grep=${pkgs.gnugrep}/bin/grep
+        cut=${pkgs.coreutils}/bin/cut
+        rm=${pkgs.coreutils}/bin/rm
+        mv=${pkgs.coreutils}/bin/mv
+
+        # Sign normal kernels with your own Secure Boot key.
+        # Skip the CachyOS EAC kernel: it must keep only CachyOS's signature.
+        key=/etc/secureboot/keys/db/db.key
+        cert=/etc/secureboot/keys/db/db.pem
+        for f in /boot/EFI/nixos/*-bzImage.efi; do
+          case "$f" in *cachyos-eac*) continue ;; esac
+          if ! ${pkgs.sbsigntool}/bin/sbverify --cert "$cert" "$f" >/dev/null 2>&1; then
+            ${pkgs.sbsigntool}/bin/sbsign --key "$key" --cert "$cert" --output "$f.signed" "$f"
+            $mv "$f.signed" "$f"
+          fi
+        done
+
+        # Keep only the newest generation's fortnite entry.
+        latest=0
+        for e in /boot/loader/entries/nixos-*.conf; do
+          $grep -q '(fortnite)' "$e" || continue
+          g=$($grep '^version ' "$e" | $cut -d' ' -f2)
+          [ "$g" -gt "$latest" ] && latest=$g
+        done
+        for e in /boot/loader/entries/nixos-*.conf; do
+          $grep -q '(fortnite)' "$e" || continue
+          $grep -qx "version $latest" "$e" || $rm "$e"
+        done
+      '';
     };
     initrd.kernelModules = ["amdgpu"];
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+  };
+
+  cachyos-eac.enableBootloader = true;
+  specialisation.fortnite.configuration = {
+    cachyos-eac.enable = true;
+    services.epic-eac.enable = true;
+  };
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
   };
 
   networking.hostName = "nixos";
@@ -79,7 +116,6 @@
   programs.niri.enable = true;
   programs.mango.enable = true;
 
-  # River 0.5 has no NixOS module yet, so add its login session by hand
   services.displayManager.sessionPackages = [pkgs.river];
 
   security.polkit.enable = true;
@@ -178,6 +214,7 @@
     systemPackages = with pkgs; [
       river
       git
+      epic-games-launcher
       kdePackages.polkit-kde-agent-1
       man-pages
       man-pages-posix

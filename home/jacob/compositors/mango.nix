@@ -23,13 +23,13 @@
         "noctalia"
         "wl-paste --type text --watch cliphist store"
         "wl-paste --type image --watch cliphist store"
-        "firefox-devedition"
+        "helium"
         "spotify"
         "vesktop"
       ];
 
       window_rule_once = [
-        "tags:1,monitor:DP-1,app_id:^firefox"
+        "tags:1,monitor:DP-1,app_id:^helium"
         "tags:1,monitor:DP-2,app_id:^[Ss]potify$"
         "tags:1,monitor:HDMI-A-1,app_id:^vesktop$"
       ];

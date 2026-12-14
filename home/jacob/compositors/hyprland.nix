@@ -171,7 +171,7 @@
         hl.exec_cmd("wl-paste --type text --watch cliphist store")
         hl.exec_cmd("wl-paste --type image --watch cliphist store")
         hl.exec_cmd("ghostty", { workspace = "1 silent" })
-        hl.exec_cmd("firefox-devedition", { workspace = "2 silent" })
+        hl.exec_cmd("helium", { workspace = "2 silent" })
         hl.exec_cmd("vesktop", { workspace = "4 silent" })
         hl.exec_cmd("spotify", { workspace = "3 silent" })
       end)

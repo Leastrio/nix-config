@@ -13,7 +13,7 @@ in {
   ];
 
   home = {
-    sessionVariables.BROWSER = "firefox-devedition";
+    sessionVariables.BROWSER = "helium";
     packages = with pkgs; [
       pcmanfm
       firefox-devedition
@@ -56,6 +56,19 @@ in {
       enable = true;
       name = "catppuccin-mocha-light-cursors";
       package = pkgs.catppuccin-cursors.mochaLight;
+    };
+  };
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = let
+      browser = "helium.desktop";
+    in {
+      "text/html" = browser;
+      "x-scheme-handler/http" = browser;
+      "x-scheme-handler/https" = browser;
+      "x-scheme-handler/about" = browser;
+      "x-scheme-handler/unknown" = browser;
     };
   };
 

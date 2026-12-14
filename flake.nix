@@ -36,10 +36,7 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
 
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    cachyos.url = "github:xddxdd/nix-cachyos-kernel";
 
     hytale-launcher = {
       url = "github:TNAZEP/HytaleLauncherFlake";
@@ -71,7 +68,6 @@
     nixpkgs,
     home-manager,
     nix-darwin,
-    lanzaboote,
     nix-flatpak,
     bootvine,
     ...
@@ -107,9 +103,11 @@
               ];
             };
           }
-          lanzaboote.nixosModules.lanzaboote
           nix-flatpak.nixosModules.nix-flatpak
           bootvine.nixosModules.default
+          inputs.cachyos.nixosModules.cachyos-eac
+          inputs.cachyos.nixosModules.epic-eac
+          {nixpkgs.overlays = [inputs.cachyos.overlays.default];}
         ];
       };
 
