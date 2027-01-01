@@ -8,6 +8,7 @@
   imports = [
     ./hardware-configuration.nix
     ./microphone.nix
+    ./headphone-eq.nix
   ];
 
   boot = {

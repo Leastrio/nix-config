@@ -129,12 +129,12 @@
         ];
       };
 
-      #mediaServer = nixpkgs.lib.nixosSystem {
-      #  system = "x86_64-linux";
-      #  modules = [
-      #    ./hosts/media_server
-      #  ];
-      #};
+      mediaServer = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./hosts/media_server
+        ];
+      };
     };
 
     darwinConfigurations."Jacobs-MacBook-Air" = nix-darwin.lib.darwinSystem {

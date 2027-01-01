@@ -61,7 +61,7 @@
         User = "jacob";
       };
       media = {
-        HostName = "192.168.5.239";
+        HostName = "192.168.5.189";
         User = "jacob";
       };
     };
